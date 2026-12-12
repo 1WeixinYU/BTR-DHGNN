@@ -1,0 +1,42 @@
+experiment:
+  name: repro_cbfl_s82
+  seed: 82
+  data_config: configs_new/data_btr_fixed_70_30.yaml
+  output_root: outputs_new
+  suite_id: reviewer2_paired_seed
+model:
+  name: btr_mvcl
+  class_path: models_new.btr_mvcl.BTRMVCL
+  params:
+    hidden_channels: 128
+    projection_channels: 64
+    behavior_heads: 4
+    relation_blocks: 2
+    relation_dropout: 0.15
+    dropout: 0.3
+training:
+  loss_variant: cbfl
+  cbfl_beta: 0.999
+  cbfl_gamma: 2.0
+  selection_mode: fixed_epochs
+  resume: true
+  train_labeled_fraction: 1.0
+  epochs: 100
+  batch_size: 512
+  evaluation_batch_size: 2048
+  num_neighbors:
+  - 12
+  - 8
+  - 6
+  - 4
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 2.0
+  loss_weights:
+    behavior_aux: 0.25
+    relation_aux: 0.25
+    stability: 0.1
+    view_consistency: 0.1
+    cross_view: 0.05
+evaluation:
+  evaluate_test: true
