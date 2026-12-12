@@ -1,0 +1,5 @@
+# Recommended: create a Python 3.11 environment, then install with
+#   pip install -e .
+# This file is kept for tools that only understand requirements.txt.
+-e .
+
