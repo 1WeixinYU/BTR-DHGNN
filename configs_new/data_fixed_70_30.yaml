@@ -1,0 +1,40 @@
+project_root: .
+raw_dir: data/raw
+interim_dir: data/fixed_70_30/interim
+processed_dir: data/fixed_70_30/processed
+splits_dir: data/fixed_70_30/splits
+files:
+  features: wallets_features.csv
+  classes: wallets_classes.csv
+  address_edges: AddrAddr_edgelist.csv
+  address_transaction_edges: AddrTx_edgelist.csv
+  transaction_address_edges: TxAddr_edgelist.csv
+columns:
+  address: address
+  time_step: Time step
+  label: class
+  edge_source: input_address
+  edge_target: output_address
+labels:
+  illicit_raw: 1
+  licit_raw: 2
+  unknown_raw: 3
+  illicit_encoded: 1
+  licit_encoded: 0
+  unknown_encoded: -1
+split:
+  strategy: official_fixed_epoch_70_30
+  test_fraction: 0.30
+  official_random_state: 15
+  transductive_full_graph: true
+  uses_test_for_model_selection: false
+  publication_status: unbiased_fixed_epoch
+preprocessing:
+  imputation: median
+  scaling: standard
+  duplicate_tolerance: 1.0e-08
+  remove_self_loops: true
+  deduplicate_edges: false
+  random_seed: 42
+  drop_unlabeled_nodes: false
+  ablation_name: official_fixed_epoch_70_30

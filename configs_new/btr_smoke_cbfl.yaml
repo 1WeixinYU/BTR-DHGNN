@@ -1,0 +1,39 @@
+experiment:
+  name: btr_smoke_cbfl
+  seed: 42
+  data_config: configs_new/data_btr_fixed_70_30.yaml
+  output_root: outputs_new
+model:
+  name: btr_mvcl
+  class_path: models_new.btr_mvcl.BTRMVCL
+  params:
+    hidden_channels: 32
+    projection_channels: 16
+    behavior_heads: 4
+    relation_blocks: 2
+    relation_dropout: 0.15
+    dropout: 0.1
+training:
+  selection_mode: internal_validation
+  resume: true
+  validation_fraction: 0.10
+  train_labeled_fraction: 0.002
+  epochs: 2
+  patience: 2
+  batch_size: 64
+  evaluation_batch_size: 256
+  num_neighbors: [4, 3, 2, 2]
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 2.0
+  loss_variant: cbfl
+  cbfl_beta: 0.999
+  cbfl_gamma: 2.0
+  loss_weights:
+    behavior_aux: 0.25
+    relation_aux: 0.25
+    stability: 0.10
+    view_consistency: 0.10
+    cross_view: 0.05
+evaluation:
+  evaluate_test: false

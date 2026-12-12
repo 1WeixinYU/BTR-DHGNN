@@ -1,0 +1,4 @@
+source_data_config: configs_new/data_fixed_70_30.yaml
+artifact_path: outputs_new/data/btr_actor_transaction_graph.pt
+report_path: outputs_new/data/btr_actor_transaction_report.json
+remove_self_change_outputs: true
